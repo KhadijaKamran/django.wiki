@@ -83,6 +83,16 @@ create urls.py in app
 * You can see all the database tables there. Right now it won't show anything.
 
 
+### Templates block extension using django
+* use extends block to copy whatever in the base.html i.e containing the html code you want to reuse
+* In base.html file add blocks to specify where you want to add extra info
+* So when you try to extend the base.html file you can mention blocks and can use them to add the functionality to the base file
+* The use of blocks says that first let me go and fill in the variables. These are the variables mentioned in the blocks.
+* After filling the variables mentioned in the new page. It extends the old page i.r base.html and show the loaded response on the new html file that is extended
+
+### Forms in Templates and sending FORM DATA from TEMPLATES to VIEWS
+
+
 
 
 
