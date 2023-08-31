@@ -74,6 +74,8 @@ create urls.py in app
 
 ### python manage.py makemigrations
 * detects if any changes have been made to the database schema
+* create changes and store in a file
+* apply the pending changes created by makeigrations
 
 ### python manage.py migrate
 * django creates authentication system by default. It doesnt let you login in admin if you try /admin.
@@ -91,7 +93,40 @@ create urls.py in app
 * After filling the variables mentioned in the new page. It extends the old page i.r base.html and show the loaded response on the new html file that is extended
 
 ### Forms in Templates and sending FORM DATA from TEMPLATES to VIEWS
+* Create a form and use method="POST" and action="/something"
+* Also add the csrf token from django
+* Now when you click the submit button we try to go to the url /something so we go to app>urls.py
+* urls.py looks for the path and sends it to the views functions.
+* VIEWS now check if the method is POST we add the data to database and then **render** the template
 
+### DATABASE Models
+* After creating database we run migrations
+* Create models using app>models.py in the form of classes
+* For tables create Classes and for Columns in tables create parameters.
+* Before running makemigrations register your model in app>admin.py and type your model say 'Contact'
+```
+from home.models import Contact
+# Register your models here.
+admin.site.register(Contact)
+```
+* from app>apps.py copy the class name and add to settings.py in the **INSTALLED_APPS=['home.apps.HomeConfig']**
+* now run makemigrations
+
+### Add data from VIEWS to DATABASE using FORMS
+* var = request.POST.get('var_name')
+* class_obj = Class_name(class_parameter=var)
+* class_obj.save
+```
+from home.models import Contact
+
+def contact(request):
+    if request.method == "POST":
+        name = request.POST.get('name')
+        desc = request.POST.get('desc')
+        contact = Contact(name=name, description=desc)
+        contact.save()
+    return render(request, 'contact.html')
+```
 
 
 
